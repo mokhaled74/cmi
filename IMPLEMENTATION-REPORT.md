@@ -8,7 +8,7 @@ The original single-file playful page is now a complete static landing page with
 
 | File | Purpose |
 | --- | --- |
-| `cmi-unfinished-idea-playful.html` | Page markup, metadata, JSON-LD, SVG scenes, content |
+| `index.html` | Page markup, metadata, JSON-LD, SVG scenes, content |
 | `assets/styles.css` | Design tokens, layout, components, responsive and reduced-motion rules |
 | `assets/app.js` | Header, menu, anchors, labs, dialog, back-to-top, Lenis boot |
 | `assets/motion.js` | GSAP/ScrollTrigger scene reveals, parallax, pointer depth, magnetic buttons |
@@ -90,7 +90,7 @@ What got the mobile score from the low 70s to 96–99 without giving anything up
 With the local server running:
 
 ```text
-http://127.0.0.1:8765/cmi-unfinished-idea-playful.html
+http://127.0.0.1:8765/index.html
 ```
 
 Start it from the project folder with:

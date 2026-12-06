@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/cmi-unfinished-idea-playful.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}
