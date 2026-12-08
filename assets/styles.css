@@ -192,6 +192,87 @@ h4 {
   opacity: 0.62;
 }
 
+/* ---- preloader: the red C spins until the page is ready (hidden by app.js) ---- */
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+}
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(70% 60% at 50% 40%, rgba(254, 20, 19, 0.16), transparent 65%),
+    var(--navy);
+  transition:
+    opacity 0.45s var(--ease),
+    visibility 0s 0.45s;
+  /* failsafe: fade away even if app.js never runs */
+  animation: preloader-out 0.5s ease 4s forwards;
+}
+#preloader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.preloader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#preloader svg {
+  width: clamp(96px, 20vw, 136px);
+  height: auto;
+  filter: drop-shadow(6px 10px 0 rgba(0, 5, 47, 0.35));
+  animation: preloader-spin 1.4s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+@keyframes preloader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.preloader-bar {
+  width: 136px;
+  height: 3px;
+  margin-top: 26px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+.preloader-bar i {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transform-origin: left;
+  animation: preloader-bar 1.4s cubic-bezier(0.6, 0, 0.3, 1) infinite alternate;
+}
+@keyframes preloader-bar {
+  from {
+    transform: scaleX(0.15);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.preloader-name {
+  margin-top: 16px;
+  font-family: "Space Grotesk", "Grotesk Fallback", sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.65);
+}
+@keyframes preloader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 /* ---- shared type ---- */
 .chap {
   position: relative;

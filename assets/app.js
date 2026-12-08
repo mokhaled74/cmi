@@ -10,6 +10,28 @@
   const $$ = (s) => [...document.querySelectorAll(s)];
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- preloader ---------- */
+  const preloader = $("#preloader");
+  if (preloader) {
+    const html = document.documentElement;
+    html.classList.add("is-loading");
+    const started = performance.now();
+    let hidden = false;
+    const hidePreloader = () => {
+      if (hidden) return;
+      hidden = true;
+      const wait = reduceMotion ? 0 : Math.max(0, 700 - (performance.now() - started));
+      setTimeout(() => {
+        preloader.classList.add("is-done");
+        html.classList.remove("is-loading");
+        setTimeout(() => preloader.remove(), 550);
+      }, wait);
+    };
+    if (document.readyState === "complete") hidePreloader();
+    else addEventListener("load", hidePreloader, { once: true });
+    setTimeout(hidePreloader, 2500); /* failsafe if load stalls */
+  }
+
   /* ---------- year ---------- */
   const year = $("#yr");
   if (year) year.textContent = new Date().getFullYear();
